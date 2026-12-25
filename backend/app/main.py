@@ -22,6 +22,10 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/", tags=["health"])
+    def root() -> dict[str, str]:
+        return {"app": "myPath Money API", "status": "ok", "docs": "/docs"}
+
     @app.get("/health", tags=["health"])
     def healthcheck() -> dict[str, str]:
         return {"status": "ok"}
