@@ -1,0 +1,1 @@
+"""myPath Money Backend package."""
